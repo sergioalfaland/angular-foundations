@@ -1,0 +1,40 @@
+<!-- <div class="product"> -->
+    <div class="details">
+        <!-- Data Binding with interpolation -->
+        <!-- <img src="{{ '/images/robot-parts/' + product.imageName }}" [alt]="product.name"> property binding with [alt] attribute js -->
+         <img [src]="getImageUrl(product())" [alt]="product().name">
+        <div>
+            <h2>{{ product().name }}</h2>
+            <p>{{ product().description }}</p>
+            <p>Part Type: {{ product().category }}</p>
+            <p>Available: {{ availableInventory() }}</p>
+        </div>
+    </div>
+
+    <div class="price">
+
+        
+        <!-- <p class="strikethrough">{{ product().price | currency }}</p> -->
+         
+        <!-- Conditional class -->
+        <!-- <p [class.strikethrough]="product().discount > 0">{{ product().price | currency }}</p> -->
+
+        <!-- Conditional class with ngClass -->
+        <!-- <p [ngClass]="{ 'strikethrough': product().discount > 0, 'another-class': true }">{{ product().price | currency }}</p> -->
+
+        <!-- Conditional class with ngClass -->
+        <p [ngClass]="getPriceClasses()">{{ product().price | currency }}</p>
+
+        @if (product().discount  > 0) {
+            <p>{{ product().price * (1 - product().discount) | currency }}</p>
+        } 
+        <!-- @else {
+            pipe with formated currency
+            <p>{{ product().price | currency }}</p>
+        } -->
+
+        <!-- <button class="cta" (click)="addToCart(product, $event)">Buy</button> -->
+         <button class="cta" (click)="addToCart($event)">Buy</button>
+         
+    </div>
+<!-- </div> -->

@@ -1,0 +1,10 @@
+<ul>
+    <!-- <li>
+        <bot-product-details [product]="products[0]" />
+    </li> -->
+    @for (product of products(); track product.id) {
+        <li>
+            <bot-product-details [product]="product" />
+        </li>
+    }
+</ul>
