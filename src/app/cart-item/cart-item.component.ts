@@ -1,12 +1,13 @@
 import { Component, signal, input } from '@angular/core';
 import { IProduct } from '../../product.model';
 import { CurrencyPipe, NgClass } from '@angular/common';
-import { ProductDetailsComponent } from '../product-details/product-details.component';
+// import { ProductDetailsComponent } from '../product-details/product-details.component';
 import { CartService } from '../cart.service';
 
 @Component({
   selector: 'bot-cart-item',
-  imports: [CurrencyPipe, NgClass, ProductDetailsComponent],
+  // imports: [CurrencyPipe, NgClass, ProductDetailsComponent],
+  imports: [CurrencyPipe, NgClass],
   templateUrl: './cart-item.component.html',
   styleUrl: './cart-item.component.css'
 })
